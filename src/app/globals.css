@@ -10,10 +10,16 @@
   --color-ink-2: #475569;
   --color-muted: #64748b;
   --color-line: #e2e8f0;
-  --color-brand: #1e3a8a;         /* графит: главное действие */
+  --color-brand: #1e3a8a;
   --color-brand-deep: #172554;
   --color-brand-soft: #e8eefc;
   --color-brand-light: #3b6bdc;
+  --color-sidebar: #374151;
+  --color-sidebar-accent: #60a5fa;
+  --color-sidebar-tint: #bfdbfe;
+  --color-mark-light: #93b4f5;
+  --color-row-hover: #f6f8fc;
+  --color-field-line: #d1d5db;
   --color-ok: #059669;  --color-ok-soft: #d9f4e8;
   --color-warn: #b45309; --color-warn-soft: #fdecd0;
   --color-bad: #dc2626;  --color-bad-deep: #9b3b3b; --color-bad-soft: #f6e3e3;
@@ -30,6 +36,74 @@
   --radius-card: 12px;
 }
 
+:root[data-palette="teal"] {
+  --color-page: #f2f8f8;
+  --color-surface-2: #e6f2f2;
+  --color-heading: #153336;
+  --color-line: #cfe4e4;
+  --color-brand: #0e666b;
+  --color-brand-deep: #094e52;
+  --color-brand-soft: #d9f1f1;
+  --color-brand-light: #269196;
+  --color-sidebar: #173c3f;
+  --color-sidebar-accent: #76d8d4;
+  --color-sidebar-tint: #c1f2ee;
+  --color-mark-light: #84d2cf;
+  --color-row-hover: #f0f8f8;
+  --color-field-line: #bdd6d7;
+}
+
+:root[data-palette="forest"] {
+  --color-page: #f4f8f2;
+  --color-surface-2: #eaf2e6;
+  --color-heading: #243822;
+  --color-line: #d9e5d5;
+  --color-brand: #34612a;
+  --color-brand-deep: #264a1f;
+  --color-brand-soft: #e2efd9;
+  --color-brand-light: #54834a;
+  --color-sidebar: #283f28;
+  --color-sidebar-accent: #a1d78d;
+  --color-sidebar-tint: #d6eece;
+  --color-mark-light: #99c68a;
+  --color-row-hover: #f3f8ef;
+  --color-field-line: #c8d9c4;
+}
+
+:root[data-palette="plum"] {
+  --color-page: #f8f4fa;
+  --color-surface-2: #f0e9f5;
+  --color-heading: #362644;
+  --color-line: #e6d9ef;
+  --color-brand: #694188;
+  --color-brand-deep: #503068;
+  --color-brand-soft: #eee1f7;
+  --color-brand-light: #8b5fac;
+  --color-sidebar: #3f2b4e;
+  --color-sidebar-accent: #d4a1ed;
+  --color-sidebar-tint: #eed8fb;
+  --color-mark-light: #c69fdf;
+  --color-row-hover: #f8f2fb;
+  --color-field-line: #d7c8e2;
+}
+
+:root[data-palette="terracotta"] {
+  --color-page: #fcf6f1;
+  --color-surface-2: #f7ede4;
+  --color-heading: #432c25;
+  --color-line: #eddfd2;
+  --color-brand: #923f2b;
+  --color-brand-deep: #723020;
+  --color-brand-soft: #fae7db;
+  --color-brand-light: #b75b43;
+  --color-sidebar: #50362f;
+  --color-sidebar-accent: #f6ab91;
+  --color-sidebar-tint: #ffddca;
+  --color-mark-light: #e5a18a;
+  --color-row-hover: #fbf3ed;
+  --color-field-line: #deccbf;
+}
+
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-page text-ink font-body text-[15px] leading-normal font-medium; }
@@ -38,10 +112,10 @@
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
   /* Поля ввода — одинаковые во всей CRM */
   input:not([type="checkbox"]):not([type="file"]), select, textarea {
-    @apply w-full min-h-[42px] px-3 py-[9px] border border-[#d1d5db] rounded-lg bg-white transition-[border-color,box-shadow];
+    @apply w-full min-h-[42px] px-3 py-[9px] border border-field-line rounded-lg bg-white transition-[border-color,box-shadow];
   }
   textarea { @apply resize-y leading-snug; }
-  input:focus, select:focus, textarea:focus { @apply outline-none border-[#2563eb] bg-white shadow-[0_0_0_3px_rgba(37,99,235,.14)]; }
+  input:focus, select:focus, textarea:focus { @apply outline-none border-brand bg-white shadow-[0_0_0_3px_var(--color-brand-soft)]; }
   input::placeholder, textarea::placeholder { color: #6b7280; opacity: 1; }
   input[type="checkbox"] { @apply accent-brand; }
   [hidden] { display: none !important; }

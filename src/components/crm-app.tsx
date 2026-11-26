@@ -13,6 +13,7 @@ import { ArmedButton, Button, FormError, Field, cx, card } from "./ui";
 import { DrawerHost, closeDrawer } from "./drawer";
 import { ToastHost, toast } from "./toast";
 import { Mark } from "./mark";
+import { PalettePicker } from "./palette-picker";
 import { storage } from "@/lib/core";
 import { go } from "./nav";
 import { TaskPopups } from "./task-popups";
@@ -115,7 +116,10 @@ export default function CrmApp() {
         <div className="grid min-h-[100vh] grid-cols-1 grid-rows-[auto_1fr] min-[901px]:grid-rows-1 min-[901px]:grid-cols-[252px_minmax(0,1fr)]">
           <Sidebar user={user} section={section} onLogout={logoutNow} />
           <div className="min-w-0 px-4 pt-4.5 pb-10 min-[901px]:px-[clamp(16px,3vw,36px)] min-[901px]:pt-6 min-[901px]:pb-12 flex flex-col gap-4.5">
-            <header><h1 className="font-display font-semibold text-[clamp(20px,2.4vw,26px)] leading-tight tracking-tight">{view.title(user)}</h1></header>
+            <header className="flex flex-wrap items-center justify-between gap-2">
+              <h1 className="font-display font-semibold text-[clamp(20px,2.4vw,26px)] leading-tight tracking-tight">{view.title(user)}</h1>
+              <PalettePicker />
+            </header>
             <div className="flex flex-col gap-4 min-w-0"><view.Component user={user} /></div>
           </div>
         </div>
@@ -153,12 +157,12 @@ function Sidebar({ user, section, onLogout }: { user: Staff; section: string; on
     setDrag(null);
   };
   return (
-    <aside className="sticky top-0 z-30 flex flex-row flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 bg-[#374151] text-white
+    <aside className="sticky top-0 z-30 flex flex-row flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 bg-sidebar text-white
       min-[901px]:h-[100vh] min-[901px]:flex-col min-[901px]:flex-nowrap min-[901px]:items-stretch min-[901px]:gap-5 min-[901px]:px-3.5 min-[901px]:py-5">
-      <a href="#home" aria-label={`${COMPANY} — главная`} className="flex items-center gap-2.5 no-underline text-white px-1.5">
+      <a href="#home" aria-label={`${COMPANY} — главная`} className="flex items-center gap-2.5 no-underline text-white px-1.5 focus-visible:outline-sidebar-tint">
         <Mark light className="size-[34px] min-[901px]:size-[42px] flex-none" />
         <span className="font-display font-semibold text-base leading-[1.05] tracking-wide flex flex-col">
-          CRM<b className="text-sm text-[#bfdbfe]">Вентиляция</b>
+          CRM<b className="text-sm text-sidebar-tint">Вентиляция</b>
         </span>
       </a>
       <nav aria-label="Разделы" className="order-3 w-full flex flex-row gap-2 min-[901px]:gap-0.5 overflow-x-auto -mx-1 [scrollbar-width:none] min-[901px]:order-none min-[901px]:mx-0 min-[901px]:flex-col min-[901px]:overflow-visible">
@@ -174,11 +178,11 @@ function Sidebar({ user, section, onLogout }: { user: Staff; section: string; on
                 if (drag.over !== id || drag.below !== below) setDrag({ ...drag, over: id, below });
               }}
               onDrop={(e) => { e.preventDefault(); drop(); }} onDragEnd={() => setDrag(null)}
-              className={cx("relative flex-1 min-[901px]:flex-none flex flex-col items-center justify-center text-center gap-1 px-2 py-3 rounded-xl text-[15px] min-[901px]:flex-row min-[901px]:justify-start min-[901px]:text-left min-[901px]:gap-3 min-[901px]:px-3 min-[901px]:py-2.5 min-[901px]:rounded-xl min-[901px]:text-[15px] no-underline font-medium transition-colors duration-150",
+              className={cx("relative flex-1 min-[901px]:flex-none flex flex-col items-center justify-center text-center gap-1 px-2 py-3 rounded-xl text-[15px] min-[901px]:flex-row min-[901px]:justify-start min-[901px]:text-left min-[901px]:gap-3 min-[901px]:px-3 min-[901px]:py-2.5 min-[901px]:rounded-xl min-[901px]:text-[15px] no-underline font-medium transition-colors duration-150 focus-visible:outline-sidebar-tint",
                 drag?.id === id && "opacity-40",
-                drag?.over === id && drag.id !== id && (drag.below ? "shadow-[0_2px_0_0_#7ba4ff]" : "shadow-[0_-2px_0_0_#7ba4ff]"),
-                current ? "text-white font-semibold bg-white/10 min-[901px]:shadow-[inset_3px_0_0_#60a5fa]" : "text-white/65 hover:text-white hover:bg-white/10")}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" className={cx("size-7 min-[901px]:size-5 flex-none fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]", current && "text-[#60a5fa]")}><path d={path} /></svg>
+                drag?.over === id && drag.id !== id && (drag.below ? "shadow-[0_2px_0_0_var(--color-sidebar-accent)]" : "shadow-[0_-2px_0_0_var(--color-sidebar-accent)]"),
+                current ? "text-white font-semibold bg-white/10 min-[901px]:shadow-[inset_3px_0_0_var(--color-sidebar-accent)]" : "text-white/65 hover:text-white hover:bg-white/10")}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={cx("size-7 min-[901px]:size-5 flex-none fill-none stroke-current stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]", current && "text-sidebar-accent")}><path d={path} /></svg>
               <span>{label}</span>
               {n ? <i className={cx("absolute top-1 right-2 min-[901px]:static min-[901px]:ml-auto min-w-[22px] px-[7px] py-px rounded-full not-italic text-xs font-medium leading-normal text-center",
                 "bg-warn-soft text-warn")}>{n}</i> : null}
@@ -191,7 +195,7 @@ function Sidebar({ user, section, onLogout }: { user: Staff; section: string; on
           <span className="font-semibold text-white wrap-anywhere text-[13px] min-[901px]:text-[15px]">{user.name}</span>
           <span className="self-start mt-0.5 px-2.5 py-px rounded-full bg-white/15 text-white text-xs font-medium">{positionTitle(user)}</span>
         </div>
-        <ArmedButton size="sm" question="Точно выйти?" onConfirm={onLogout} className="!bg-white/10 !border-white/25 !text-white hover:!bg-white/20 data-[armed]:!bg-bad data-[armed]:!border-bad">Выйти</ArmedButton>
+        <ArmedButton size="sm" question="Точно выйти?" onConfirm={onLogout} className="focus-visible:outline-sidebar-tint !bg-white/10 !border-white/25 !text-white hover:!bg-white/20 data-[armed]:!bg-bad data-[armed]:!border-bad">Выйти</ArmedButton>
       </div>
     </aside>
   );
@@ -246,6 +250,7 @@ function Login({ onLogin, onReset }: { onLogin: (u: Staff) => void; onReset: () 
           <p className="m-0 text-muted text-[13px]">Данные хранятся только в этом браузере.</p>
           <ArmedButton size="sm" question="Сбросить все данные?" onConfirm={onReset} className="self-start data-[armed]:!bg-bad data-[armed]:!border-bad data-[armed]:!text-white">Сбросить демо</ArmedButton>
         </div>
+        <div className="self-center"><PalettePicker /></div>
         <p className="m-0 text-center text-[13px]"><a href={FORM_HREF}>Форма заявки для сайта →</a></p>
       </div>
     </main>
